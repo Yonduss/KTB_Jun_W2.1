@@ -5,16 +5,6 @@ public abstract class Animal {
     private double weight;
     private double height;
 
-    public Animal() {
-        this.name = "Unknown";
-    }
-
-    public Animal(String name, double weight, double height) {
-        this.name = name;
-        this.weight = weight;
-        this.height = height;
-    }
-
     public String getName() {
         return name;
     }

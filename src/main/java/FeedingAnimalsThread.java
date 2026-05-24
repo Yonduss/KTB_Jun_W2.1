@@ -1,7 +1,7 @@
 public class FeedingAnimalsThread extends Thread {
-    private Animal animal;
-    private Counter counter;
-    private FoodStorage foodStorage;
+    private final Animal animal;
+    private final Counter counter;
+    private final FoodStorage foodStorage;
 
     public FeedingAnimalsThread(Animal animal, Counter counter, FoodStorage foodStorage) {
         this.animal = animal;
