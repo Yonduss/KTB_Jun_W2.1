@@ -1,16 +1,18 @@
-public class Animal {
+import java.util.Scanner;
+
+public abstract class Animal {
     private String name;
-    private int weight;
-    private int height;
+    private double weight;
+    private double height;
 
     public Animal() {
-        name = "Unknown";
+        this.name = "Unknown";
     }
 
-    public Animal(String name, int weight, int height) {
+    public Animal(String name, double weight, double height) {
         this.name = name;
-        this.weight = 200;
-        this.height = 2;
+        this.weight = weight;
+        this.height = height;
     }
 
     public String getName() {
@@ -21,19 +23,27 @@ public class Animal {
         this.name = name;
     }
 
-    public int getWeight() {
+    public double getWeight() {
         return weight;
     }
 
-    public void setWeight(int weight) {
+    public void setWeight(double weight) {
         this.weight = weight;
     }
 
-    public int getHeight() {
+    public double getHeight() {
         return height;
     }
 
-    public void setHeight(int height) {
+    public void setHeight(double height) {
         this.height = height;
     }
+
+    public abstract void setProperty(Scanner scnr);
+
+    public abstract void displayProperty();
+
+    public abstract void setStatus(Scanner scnr);
+
+    public abstract void displayStatus();
 }
