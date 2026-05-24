@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public abstract class Animal {
-    private String name;
+    private String name = "Unknown";
     private double weight;
     private double height;
 
