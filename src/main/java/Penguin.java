@@ -30,50 +30,19 @@ public class Penguin extends Bird {
     public void setStatus(Scanner scnr) {
         super.setStatus(scnr);
 
-        System.out.println("Is " + getName() + " sliding?");
-        boolean slidingOrNot = CheckInputValidation.getBooleanInput(scnr);
-
-        if(slidingOrNot) {
-            if(hasActiveStatus()) {
-                System.out.println(this.getName() + " is doing something already!");
-                System.out.println("Do you want to change the status?");
-
-                boolean confirm = CheckInputValidation.getBooleanInput(scnr);
-
-                if(confirm) {
-                    resetStatus();
-                    setSlidingStatus(true);
-                }
-            } else {
-                setSlidingStatus(true);
-            }
-        }
-
-        System.out.println("Is " + getName() + " swimming?");
-        boolean swimmingOrNot = CheckInputValidation.getBooleanInput(scnr);
-
-        if(swimmingOrNot) {
-            if(hasActiveStatus()) {
-                System.out.println(this.getName() + " is doing something already!");
-                System.out.println("Do you want to change the status?");
-
-                boolean confirm = CheckInputValidation.getBooleanInput(scnr);
-
-                if(confirm) {
-                    resetStatus();
-                    setSwimmingStatus(true);
-                }
-            } else {
-                setSwimmingStatus(true);
-            }
-        }
+        changeStatusIfConfirmed(scnr, "sliding", () -> setSlidingStatus(true));
+        changeStatusIfConfirmed(scnr, "swimming", () -> setSwimmingStatus(true));
     }
 
     @Override
     public void displayStatus() {
-        super.displayStatus();
-
-        if (this.getSlidingStatus()) {
+        if (this.getWalkingStatus()) {
+            System.out.println(this.getName() + " is walking at " + this.getSpeed() + " km/h.");
+        } else if (this.getSleepingStatus()) {
+            System.out.println(this.getName() + " is sleeping.");
+        } else if (this.getEatingStatus()) {
+            System.out.println(this.getName() + " is eating.");
+        } else if (this.getSlidingStatus()) {
             System.out.println(this.getName() + " is sliding.");
         } else if (this.getSwimmingStatus()) {
             System.out.println(this.getName() + " is swimming at " + this.getSpeed() + " km/h.");

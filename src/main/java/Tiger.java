@@ -30,50 +30,17 @@ public class Tiger extends Mammal {
     public void setStatus(Scanner scnr) {
         super.setStatus(scnr);
 
-        System.out.println("Is " + getName() + " walking?");
-        boolean walkingOrNot = CheckInputValidation.getBooleanInput(scnr);
-
-        if(walkingOrNot) {
-            if(hasActiveStatus()) {
-                System.out.println(this.getName() + " is doing something already!");
-                System.out.println("Do you want to change the status?");
-
-                boolean confirm = CheckInputValidation.getBooleanInput(scnr);
-
-                if(confirm) {
-                    resetStatus();
-                    setWalkingStatus(true);
-                }
-            } else {
-                setWalkingStatus(true);
-            }
-        }
-
-        System.out.println("Is " + getName() + " roaring?");
-        boolean roaringOrNot = CheckInputValidation.getBooleanInput(scnr);
-
-        if(roaringOrNot) {
-            if(hasActiveStatus()) {
-                System.out.println(this.getName() + " is doing something already!");
-                System.out.println("Do you want to change the status?");
-
-                boolean confirm = CheckInputValidation.getBooleanInput(scnr);
-
-                if(confirm) {
-                    resetStatus();
-                    setRoaringStatus(true);
-                }
-            } else {
-                setRoaringStatus(true);
-            }
-        }
+        changeStatusIfConfirmed(scnr, "walking", () -> setWalkingStatus(true));
+        changeStatusIfConfirmed(scnr, "roaring", () -> setRoaringStatus(true));
     }
 
     @Override
     public void displayStatus() {
-        super.displayStatus();
-
-        if (this.getWalkingStatus()) {
+        if (this.getEatingStatus()) {
+            System.out.println(this.getName() + " is eating.");
+        } else if (this.getSleepingStatus()) {
+            System.out.println(this.getName() + " is sleeping.");
+        } else if (this.getWalkingStatus()) {
             System.out.println(this.getName() + " is walking at " + this.getSpeed() + " km/h.");
         } else if (this.getRoaringStatus()) {
             System.out.println(this.getName() + " is roaring at " + this.getSoundLevel() + " dB.");

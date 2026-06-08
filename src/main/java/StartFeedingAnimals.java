@@ -21,7 +21,11 @@ public class StartFeedingAnimals {
             penguinThread.join();
             eagleThread.join();
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            Thread.currentThread().interrupt();
+            System.out.println("Feeding animals was interrupted.");
+            System.out.println("Spent " + counter.getValue() + " pieces of food before interruption.");
+            System.out.println("\n=== End Feeding Animals ===\n");
+            return;
         }
 
         System.out.println("Spent " + counter.getValue() + " pieces of food to feed animals!");

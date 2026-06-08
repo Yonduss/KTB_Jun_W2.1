@@ -59,62 +59,9 @@ public class Bird extends Animal {
 
     @Override
     public void setStatus(Scanner scnr) {
-        System.out.println("Is " + this.getName() + " walking?");
-        boolean walkingOrNot = CheckInputValidation.getBooleanInput(scnr);
-
-        if(walkingOrNot) {
-            if(hasActiveStatus()) {
-                System.out.println(this.getName() + " is doing something already!");
-                System.out.println("Do you want to change the status?");
-
-                boolean confirm = CheckInputValidation.getBooleanInput(scnr);
-
-                if(confirm) {
-                    resetStatus();
-                    setWalkingStatus(true);
-                }
-            } else {
-                setWalkingStatus(true);
-            }
-        }
-
-        System.out.println("Is " + this.getName() + " sleeping?");
-        boolean sleepingOrNot = CheckInputValidation.getBooleanInput(scnr);
-
-        if(sleepingOrNot) {
-            if(hasActiveStatus()) {
-                System.out.println(this.getName() + " is doing something already!");
-                System.out.println("Do you want to change the status?");
-
-                boolean confirm = CheckInputValidation.getBooleanInput(scnr);
-
-                if(confirm) {
-                    resetStatus();
-                    setSleepingStatus(true);
-                }
-            } else {
-                setSleepingStatus(true);
-            }
-        }
-
-        System.out.println("Is " + this.getName() + " eating?");
-        boolean eatingOrNot = CheckInputValidation.getBooleanInput(scnr);
-
-        if(eatingOrNot) {
-            if(hasActiveStatus()) {
-                System.out.println(this.getName() + " is doing something already!");
-                System.out.println("Do you want to change the status?");
-
-                boolean confirm = CheckInputValidation.getBooleanInput(scnr);
-
-                if(confirm) {
-                    resetStatus();
-                    setEatingStatus(true);
-                }
-            } else {
-                setEatingStatus(true);
-            }
-        }
+        changeStatusIfConfirmed(scnr, "walking", () -> setWalkingStatus(true));
+        changeStatusIfConfirmed(scnr, "sleeping", () -> setSleepingStatus(true));
+        changeStatusIfConfirmed(scnr, "eating", () -> setEatingStatus(true));
     }
 
     @Override
